@@ -1,0 +1,349 @@
+/*===================================================================
+  1. COLOR VARIABLES (MINIMALIST & SOFT CONTRAST - MAROON THEME)
+===================================================================*/
+:root {
+    /* LIGHT MODE (Clean White & Maroon Accent) */
+    --background-color: #f5f7fa; /* Light Background */
+    --card-background: #ffffff;
+    --text-color: #4b5563; /* Soft Dark Gray Text */
+    --heading-color: #1f2937; /* Very Dark Gray/Black */
+    --accent-color: #800000; /* Primary Accent: Deep Maroon Red */
+    --secondary-accent: #dc3545; /* Secondary Accent (Lighter Red/Crimson for progress bar) */
+    --shadow-color: rgba(0, 0, 0, 0.08);
+    --timeline-dot: #1f2937;
+}
+
+/* DARK MODE (Low-Glare Charcoal & Muted Maroon Accent) */
+#dark-mode-toggle:checked ~ .resume-container,
+#dark-mode-toggle:checked ~ label {
+    --background-color: #1f2937; /* Dark Background */
+    --card-background: #273444; /* Dark Card */
+    --text-color: #d1d5db; /* Light Gray Text */
+    --heading-color: #f3f4f6; /* Off-White Headings */
+    --accent-color: #b03a3a; /* Primary Accent: Muted Maroon (Lebih lembut untuk dark mode) */
+    --secondary-accent: #e77373; /* Lighter Red/Salmon for progress bar */
+    --shadow-color: rgba(255, 255, 255, 0.08);
+    --timeline-dot: #f3f4f6;
+}
+
+/*===================================================================
+  2. BASE STYLING & LAYOUT (TIDAK BERUBAH)
+===================================================================*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    line-height: 1.6;
+}
+
+.resume-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+    transition: all 0.5s ease;
+}
+
+/* Toggle Button Styling */
+#dark-mode-toggle {
+    display: none;
+}
+
+.dark-mode-label {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: var(--card-background);
+    color: var(--heading-color);
+    padding: 10px 15px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1.1em;
+    z-index: 1000;
+    box-shadow: 0 4px 10px var(--shadow-color);
+    transition: all 0.3s;
+}
+
+/*===================================================================
+  3. HEADER & NAVIGATION (TIDAK BERUBAH)
+===================================================================*/
+.header-section {
+    background-color: var(--card-background);
+    color: var(--heading-color);
+    padding: 40px;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 2px 10px var(--shadow-color);
+    margin-bottom: 20px;
+}
+
+.header-content h1 {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: var(--accent-color); /* Menggunakan aksen maroon */
+    margin-bottom: 5px;
+}
+
+.role-title {
+    font-size: 1.2em;
+    font-weight: 400;
+    color: var(--text-color);
+    margin-bottom: 20px;
+}
+
+.contact-info span {
+    margin-right: 20px;
+    font-size: 0.9em;
+    color: var(--text-color);
+}
+
+.contact-info i {
+    color: var(--accent-color); /* Menggunakan aksen maroon */
+    margin-right: 5px;
+}
+
+.navigation {
+    margin-top: 30px;
+    border-top: 1px solid var(--timeline-color);
+    padding-top: 15px;
+}
+
+.navigation ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.navigation a {
+    text-decoration: none;
+    color: var(--heading-color);
+    font-weight: 600;
+    font-size: 1em;
+    transition: color 0.3s;
+}
+
+.navigation a:hover {
+    color: var(--accent-color); /* Menggunakan aksen maroon */
+}
+
+/*===================================================================
+  4. MAIN CONTENT & SECTIONS (TIDAK BERUBAH)
+===================================================================*/
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.section-card {
+    background-color: var(--card-background);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px var(--shadow-color);
+    color: var(--text-color);
+}
+
+.section-card h2 {
+    font-size: 1.6em;
+    font-weight: 600;
+    color: var(--heading-color);
+    border-bottom: 2px solid var(--accent-color); /* Menggunakan aksen maroon */
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.icon-title {
+    color: var(--accent-color); /* Menggunakan aksen maroon */
+    margin-right: 10px;
+}
+
+/* Timeline & Experience Styling */
+.timeline {
+    position: relative;
+    padding-left: 20px;
+    border-left: 2px solid var(--timeline-dot);
+}
+
+.timeline-item {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -27px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--accent-color); /* Menggunakan aksen maroon */
+    border: 3px solid var(--card-background);
+}
+
+.timeline-item h3 {
+    color: var(--heading-color);
+    font-size: 1.1em;
+    margin-bottom: 5px;
+}
+
+.timeline-date {
+    font-size: 0.85em;
+    font-weight: 600;
+    color: var(--accent-color); /* Menggunakan aksen maroon */
+    margin-bottom: 5px;
+}
+
+.timeline-item ul {
+    list-style: disc;
+    padding-left: 20px;
+    font-size: 0.95em;
+}
+
+/* Split Screen Layout for Skills/Experience */
+.split-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.column-left, .column-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Skills/Progress Bar Styling */
+.skill-group h3 {
+    color: var(--heading-color);
+    margin-top: 15px;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.progress-bar-container {
+    background-color: var(--background-color);
+    border-radius: 5px;
+    overflow: hidden;
+    height: 10px;
+    margin-bottom: 15px;
+}
+
+#dark-mode-toggle:checked ~ .resume-container .progress-bar-container {
+    background-color: #374151;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--secondary-accent); /* Menggunakan aksen sekunder maroon */
+    transition: width 1s ease-in-out;
+}
+
+.soft-skills-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 0;
+}
+
+.soft-skills-list li {
+    background-color: var(--background-color);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.soft-skills-list li i {
+    color: var(--accent-color); /* Menggunakan aksen maroon */
+    margin-right: 5px;
+}
+
+/* Certification List */
+.cert-list {
+    list-style: none;
+    padding: 0;
+}
+
+.cert-list li {
+    margin-bottom: 10px;
+    padding-left: 0;
+    border-left: 3px solid var(--accent-color); /* Menggunakan aksen maroon */
+    padding-left: 10px;
+}
+
+/* Footer */
+.footer-note {
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.8em;
+    color: var(--text-color);
+    opacity: 0.7;
+}
+
+/*===================================================================
+  5. RESPONSIVENESS (TIDAK BERUBAH)
+===================================================================*/
+@media (max-width: 992px) {
+    .resume-container {
+        margin: 20px auto;
+    }
+    
+    .split-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .navigation ul {
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .header-content h1 {
+        font-size: 2em;
+    }
+    
+    .header-section {
+        padding: 30px 20px;
+    }
+
+    .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        margin-top: 10px;
+    }
+    
+    .contact-info span {
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .resume-container {
+        padding: 0 10px;
+    }
+    
+    .navigation ul {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .navigation a {
+        display: block;
+        padding: 5px 0;
+    }
+    
+    .header-section, .section-card {
+        padding: 20px;
+    }
+
+    .section-card h2 {
+        font-size: 1.4em;
+    }
+}
